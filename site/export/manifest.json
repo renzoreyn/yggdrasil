@@ -1,0 +1,95 @@
+{
+ "release": "phase05b-release",
+ "files": [
+  {
+   "path": "atlas/density.webp",
+   "bytes": 186148,
+   "sha256": "d8fa224d46dee69bf339d9d4f16c5f57bcd4c8e15a0f391e8de42a7bb0c00f95",
+   "what": "Planetary Mana Density"
+  },
+  {
+   "path": "atlas/geology.webp",
+   "bytes": 236346,
+   "sha256": "d3811f66b7bfaa6e851e48172c9a15b350b9b35e2ab80e0e7a086bc54ccf3132",
+   "what": "Geological provinces"
+  },
+  {
+   "path": "atlas/grid.gz",
+   "bytes": 157822,
+   "sha256": "0253ea51e0273e0ef3aa2865e17b18186dff95ddea6b9f6c2262a6239b7e3750",
+   "what": "Elevation, Mana, province and plate once per degree, for the atlas readout"
+  },
+  {
+   "path": "atlas/plates.webp",
+   "bytes": 168776,
+   "sha256": "835c352586d29994f4a016746cba7c6d97f9030e9f0ecba4126f9b57d9619f90",
+   "what": "Tectonic plates"
+  },
+  {
+   "path": "atlas/saturation.webp",
+   "bytes": 112072,
+   "sha256": "965e1269a60c33f6abb5407932b46494196e685fd118dd94c3dce9dbe67bf9ed",
+   "what": "Planetary Mana Saturation of the ground"
+  },
+  {
+   "path": "atlas/terrain.webp",
+   "bytes": 229088,
+   "sha256": "2117a5de0e1a93ec63379685a2e812c6fb324810665260ac8c761f3aae72fc8f",
+   "what": "Terrain, rivers and lakes of the canonical planet"
+  },
+  {
+   "path": "atlas/water.webp",
+   "bytes": 162922,
+   "sha256": "f9328618ed442ea6c3993459167062ab56746f6e4d4a472411cf6a1e8d6cf40e",
+   "what": "Rivers and lakes"
+  },
+  {
+   "path": "data/century.json",
+   "bytes": 4665,
+   "sha256": "72f7e4ce363c10c0fdbc232e3057096bac580bab7041f311425f35356a1c5c9d",
+   "what": "Grazers and predators over a century, under new and older rules"
+  },
+  {
+   "path": "data/findings.json",
+   "bytes": 4438,
+   "sha256": "240bf470345d485764be84ca6785aebfabd7b400573898bf82452e131eb1c25f",
+   "what": "Findings, limitations and recorded failures"
+  },
+  {
+   "path": "data/future.json",
+   "bytes": 1575,
+   "sha256": "332e826888524d22234d1baa5168f384291e5e469f6337b7e1ff8ce8a715ca7f",
+   "what": "Open questions and Project ANIMA"
+  },
+  {
+   "path": "data/planet.json",
+   "bytes": 1146,
+   "sha256": "04bdcbc8abfd0ede22c00d9f61e16b13c50977a79712adcd3fbb6139960b9694",
+   "what": "Facts and landmarks of the planet"
+  },
+  {
+   "path": "data/replay.json",
+   "bytes": 13762,
+   "sha256": "ee5c5ab4bef3a7d47169935e1de7ea05059aa43e7e5aab09ac4a7149704a744b",
+   "what": "Journeys of three dragons and Mana Density of 16 plots in one registered world"
+  },
+  {
+   "path": "data/summary.json",
+   "bytes": 791,
+   "sha256": "b5916c6d83ecd1ce608c04579b215eb4131c5353078de94a7778edc6a46ba72d",
+   "what": "Test totals and benchmark of the release"
+  },
+  {
+   "path": "data/tables.json",
+   "bytes": 958,
+   "sha256": "57a1a4dbd4f38b816f436438f9edec1b10bc2b265b77dd8c6b6177526669a932",
+   "what": "Two result tables"
+  },
+  {
+   "path": "data/timeline.json",
+   "bytes": 8606,
+   "sha256": "febe10ab052ee4a04356ceec7c4b27b2e00d704430a405fc3c6af42fe78fe8aa",
+   "what": "One entry per phase"
+  }
+ ]
+}

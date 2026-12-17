@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yggdrasil by Krews Studio</title>
+<meta name="description" content="A simulated planet with its own geology, weather, wildlife, people and Mana. Research by Krews Studio.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="Yggdrasil by Krews Studio">
+<meta property="og:description" content="A simulated planet with its own geology, weather, wildlife, people and Mana.">
+<meta property="og:type" content="website">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23ff5a1f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="export/atlas/terrain.webp">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#atlas">Skip to the atlas</a>
+
+<header class="bar">
+  <a class="mark" href="#top">Krews Studio <span>Yggdrasil</span></a>
+  <nav aria-label="Sections">
+    <a href="#atlas">Atlas</a><a href="#dragons">Dragons</a><a href="#mana">Mana</a><a href="#animae">Animae</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#timeline">Timeline</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="hero-globe" aria-label="The planet, turning. Drag to look around." tabindex="0"></canvas>
+  <div class="hero-text">
+    <h1>Yggdrasil</h1>
+    <p class="lead">A simulated planet with its own geology, weather, wildlife, people and Mana. We set the laws, start the clock, and write down what happens.</p>
+    <p class="actions"><a class="button solid" href="#atlas">Explore the planet</a><a class="button" href="#dragons">Follow three dragons</a></p>
+  </div>
+  <dl class="facts" id="hero-facts"></dl>
+</section>
+
+<section id="atlas" class="wide">
+  <div class="head">
+    <h2>The atlas</h2>
+    <p>Every layer is drawn from the same saved world, planet 71001. Plates collide, crust rises, water runs downhill, and Mana gathers where the ground is restless. Point at a place to read what is there.</p>
+  </div>
+  <div class="atlas">
+    <div class="stage">
+      <canvas id="atlas-view" tabindex="0" aria-label="Map of the planet. Drag to move, use arrow keys and plus or minus."></canvas>
+      <div id="atlas-marks"></div>
+      <div class="views" role="group" aria-label="Projection">
+        <button data-view="globe" aria-pressed="true">Globe</button><button data-view="map" aria-pressed="false">Map</button>
+      </div>
+      <div class="zoom" role="group" aria-label="Zoom"><button data-zoom="1.6" aria-label="Zoom in">+</button><button data-zoom="0.625" aria-label="Zoom out">−</button></div>
+      <output class="read" id="atlas-read" aria-live="off"></output>
+    </div>
+    <div class="side">
+      <fieldset id="layers"><legend>Layer</legend></fieldset>
+      <div id="layer-about" aria-live="polite"></div>
+      <div class="places"><h3>Places</h3><ul id="places"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="dragons" class="wide">
+  <div class="head">
+    <h2>Three dragons, six years</h2>
+    <p>One world from Phase 05-b, replayed from its event log. Three dragons were set down on sixteen plots a few kilometres apart. They had no lair, no route and no instruction to find either. Every journey below is one they made.</p>
+  </div>
+  <div class="replay">
+    <div class="stage"><svg id="replay-map" role="img" aria-label="Sixteen plots joined by paths, with the position of each dragon"></svg></div>
+    <div class="side">
+      <div><p class="clock"><b id="replay-day"></b><span id="replay-year"></span></p><p class="clock"><span id="replay-grazers"></span></p></div>
+      <ol id="replay-dragons" class="dragons"></ol>
+      <div class="story"><h3>What was recorded</h3><ol id="replay-story"></ol></div>
+    </div>
+    <div class="transport">
+      <button id="replay-play" class="button solid">Play</button>
+      <div class="scrub"><input id="replay-scrub" type="range" min="0" step="1" aria-label="Day"><div id="replay-ticks" aria-hidden="true"></div></div>
+      <div class="speeds" role="group" aria-label="Speed" id="replay-speed"></div>
+    </div>
+    <div class="legend-row" id="replay-legend"></div>
+  </div>
+  <p class="aside">Mana Density was recorded every 30 days, and the colours between are blended. Journeys and lairs are exact to the day.</p>
+</section>
+
+<section id="mana">
+  <div class="head">
+    <h2>Mana keeps accounts</h2>
+    <p>Mana is stored, moved, absorbed and lost like water or ore. Every unit that appears has a source, and every unit that vanishes has a cause. Across all 248 worlds of Phase 05-b the ledger closed to zero.</p>
+  </div>
+  <div class="pair terms">
+    <div><h3>Mana Density</h3><p>How much Mana is in the air of a place, now. It follows its sources. When a dragon settles somewhere else, the density goes with it.</p></div>
+    <div><h3>Mana Saturation</h3><p>How much of its capacity the ground has filled. It builds up over years, and stays long after the source has gone.</p></div>
+  </div>
+  <div class="pair">
+    <figure class="chart" id="chart-poison"></figure>
+    <div>
+      <figure class="chart" id="chart-meet"></figure>
+      <h3 class="after">Danger and ecology at once</h3>
+      <p class="aside">Beside a strong source medicinal leaves grow potent, fruit trees fail, and crystals form in bare rock. A body that survives moderate exposure, with rest, resists the next one better.</p>
+    </div>
+  </div>
+</section>
+
+<section id="animae">
+  <div class="head">
+    <h2>What an Anima knows</h2>
+    <p>An Anima is one inhabitant of the world: a body, a family, a temperament and a private memory. It knows only what it has seen, tried or been told, and it keeps track of where each belief came from. Nobody is handed a map, a Mana reading or a diagnosis.</p>
+  </div>
+  <div class="pair minds">
+    <ol class="steps" id="mind-steps"></ol>
+    <div>
+      <figure class="chart" id="chart-attempts"></figure>
+      <p>Resident 19 had a wrong idea of how much a float could carry. It cost material to find out. The failure became evidence, the evidence changed the next design, and that one held.</p>
+      <p class="plain">This is bounded reasoning with explicit rules. Animae are not neural networks, they are not conscious, and nothing here is presented as human intelligence.</p>
+    </div>
+  </div>
+</section>
+
+<section id="century">
+  <div class="head">
+    <h2>A hundred years of grazers and wolves</h2>
+    <p>For most of the project, predators died out sooner or later. Much of the cause was plain arithmetic: a pair of grazers could raise at most its own replacement, so every animal a wolf took was lost for good. With breeding and grazing rules revised, the herds held for a century. No population was capped, topped up or brought back.</p>
+  </div>
+  <div class="pair">
+    <figure class="chart" id="chart-grazers"></figure>
+    <figure class="chart" id="chart-predators"></figure>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="head">
+    <h2>What has been found, and what has not</h2>
+    <p>Results are sorted by how they came about. A controlled trial shows what a law does. Only what arose inside a running world says something about the world.</p>
+  </div>
+  <div class="rows" id="found"></div>
+  <div class="pair split">
+    <div><h3>Known limitations</h3><div class="notes" id="limits"></div></div>
+    <div><h3>Failures we kept</h3><div class="notes" id="failures"></div></div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="head">
+    <h2>How a result is earned</h2>
+    <p>It is easy to run a simulation until it shows something pretty. These rules are there to prevent that.</p>
+  </div>
+  <div class="pair minds">
+    <ol class="steps">
+      <li><h3>Write the law</h3><p>Units, formulas and sources are fixed on paper. Development uses its own seeds.</p></li>
+      <li><h3>Freeze the question</h3><p>Cases, seeds, pass marks and the judging code are locked before any counted run begins.</p></li>
+      <li><h3>Run it once</h3><p>New seeds decide. Results are not tuned against them, and controls must fail where they are expected to.</p></li>
+      <li><h3>Report all of it</h3><p>Failed studies stay failed. What was set up by the experimenter is never called emergent.</p></li>
+      <li><h3>Rebuild and repeat</h3><p>The release is unpacked in an empty folder, rebuilt, and must give the same histories byte for byte.</p></li>
+    </ol>
+    <div>
+      <dl class="totals" id="totals"></dl>
+      <figure class="chart" id="chart-cost"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="head">
+    <h2>From Phase 0 to Phase 05-b</h2>
+    <p>Each phase ended with a written decision and a list of what it did not settle.</p>
+  </div>
+  <div id="phases"></div>
+</section>
+
+<section id="next">
+  <div class="head">
+    <h2>What comes next</h2>
+    <p>These are the open questions after Phase 05-b. None of them has been started, and no dates are promised.</p>
+  </div>
+  <div class="rows" id="roadmap"></div>
+  <div class="anima">
+    <h3>Project ANIMA</h3>
+    <p class="expansion" id="anima-name"></p>
+    <div class="pair">
+      <div id="anima-text"></div>
+      <div><h4>What a proposal would have to answer</h4><ul id="anima-questions"></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>Krews Studio</b> Yggdrasil is ongoing research. Maps and figures on this page are drawn from verified releases of the simulation.</p>
+  <p>© Krews Studio. All rights reserved.</p>
+</footer>
+<noscript><p class="plain">This page draws its maps in the browser and needs JavaScript. The README of this repository tells the same story in text.</p></noscript>
+</body>
+</html>
