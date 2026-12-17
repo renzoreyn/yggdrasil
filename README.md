@@ -6,7 +6,7 @@
 
 Yggdrasil is a research project by Krews Studio. Nobody writes the events of this world. Plates build mountains, sunlight and the tilt of the axis make the weather, and water finds its way to the sea. Grazers follow the plants, hunters follow the grazers, and people remember, teach and make mistakes. The same seed always gives the same history.
 
-This repository holds the public showcase: an interactive atlas, replays, charts and results. It is not the simulation engine, which is private.
+This repository holds the public showcase: an interactive planet, a replay of three dragons, charts and results. It is not the simulation engine, which is private.
 
 ## The planet
 
@@ -16,6 +16,17 @@ This repository holds the public showcase: an interactive atlas, replays, charts
 | Mana in the air on day 1,440. Warmer colours mean more, on a logarithmic scale. It is strongest over volcanic hotspots. | What shaped the ground most in each place. Geology decides where ore can lie and where Mana rises. |
 
 The planet has a radius of 3,185.5 km, 49,002 cells, 12 tectonic plates and 306 rivers. The maps are drawn from the simulation, not painted.
+
+### The observatory
+
+`site/observatory.html` shows the planet on the simulation's own mesh of 49,002 cells, with 16 layers: terrain, elevation, mesh, plates, geology, landforms, rivers and lakes, groundwater capacity, soil moisture, climate regions, temperature, rain and snowfall, snow and ice, Mana Density, Mana Saturation, and the six sites where wildlife and dragons were studied. You can turn, tilt and zoom it, raise the heights, play one recorded year, and read every cell.
+
+What is recorded and what is only drawn:
+
+- **Recorded:** every value at the centre of a cell. Weather is recorded every 10 days for one year.
+- **Interpolated:** colours and heights between cell centres, and days between two records. A switch shows one value for each cell instead. Kinds, such as plates and rock, are never mixed.
+- **Calculated for the view:** sunlight and night, from the orbit and the tilt of the axis.
+- **Not available:** wind and clouds, the water table, and wildlife outside the six sites. The page says so instead of inventing them.
 
 ## What has been found
 
@@ -64,7 +75,7 @@ python -m http.server 8000 --directory site
 
 Then visit `http://localhost:8000`. There is no build step and nothing to install.
 
-Files in `site/export` come from verified releases. Each is listed with its checksum in [the manifest](site/export/manifest.json), and `python scripts/check.py` compares them.
+Files in `site/export` come from verified releases. Each is listed with its checksum in [the manifest](site/export/manifest.json), and `python scripts/check.py` compares them. `node scripts/grid.mjs` checks that the drawn surface agrees with every recorded cell.
 
 ## Rights
 

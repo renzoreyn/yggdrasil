@@ -19,6 +19,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check.py
+      - run: node scripts/grid.mjs
 
   deploy:
     needs: check

@@ -9,76 +9,75 @@
 <meta property="og:title" content="Yggdrasil by Krews Studio">
 <meta property="og:description" content="A simulated planet with its own geology, weather, wildlife, people and Mana.">
 <meta property="og:type" content="website">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23ff5a1f' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="export/atlas/terrain.webp">
+<link rel="modulepreload" href="js/planet.js">
+<link rel="modulepreload" href="js/shaders.js">
+<link rel="modulepreload" href="js/grid.js">
+<link rel="modulepreload" href="js/layers.js">
+<link rel="modulepreload" href="js/cells.js">
+<link rel="modulepreload" href="js/dom.js">
 <link rel="stylesheet" href="css/style.css">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
-<a class="skip" href="#atlas">Skip to the atlas</a>
+<a class="skip" href="#atlas">Skip to the planet</a>
 
 <header class="bar">
   <a class="mark" href="#top">Krews Studio <span>Yggdrasil</span></a>
   <nav aria-label="Sections">
-    <a href="#atlas">Atlas</a><a href="#dragons">Dragons</a><a href="#mana">Mana</a><a href="#animae">Animae</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#timeline">Timeline</a>
+    <a href="observatory.html">Observatory</a><a href="#dragons">Dragons</a><a href="#mana">Mana</a><a href="#animae">Animae</a><a href="#findings">Findings</a><a href="#method">Method</a><a href="#timeline">Timeline</a>
   </nav>
 </header>
 
 <main id="top">
 <section class="hero">
   <canvas id="hero-globe" aria-label="The planet, turning. Drag to look around." tabindex="0"></canvas>
+  <p class="hero-wait" id="hero-wait" role="status">Loading the planet</p>
   <div class="hero-text">
     <h1>Yggdrasil</h1>
     <p class="lead">A simulated planet with its own geology, weather, wildlife, people and Mana. We set the laws, start the clock, and write down what happens.</p>
-    <p class="actions"><a class="button solid" href="#atlas">Explore the planet</a><a class="button" href="#dragons">Follow three dragons</a></p>
+    <p class="actions"><a class="button solid" href="observatory.html">Enter the observatory</a><a class="button" href="#dragons">Follow three dragons</a></p>
   </div>
   <dl class="facts" id="hero-facts"></dl>
 </section>
 
 <section id="atlas" class="wide">
   <div class="head">
-    <h2>The atlas</h2>
-    <p>Every layer is drawn from the same saved world, planet 71001. Plates collide, crust rises, water runs downhill, and Mana gathers where the ground is restless. Point at a place to read what is there.</p>
+    <h2>The planet, cell by cell</h2>
+    <div><p>Plates collide, crust rises, water runs downhill, and Mana gathers where the ground is restless. The observatory shows all of it on the grid the simulation computes on. Raise the mountains, take the sea away, follow a year of recorded weather, or open a single cell and read it.</p>
+    <p class="actions"><a class="button solid" href="observatory.html">Open the observatory</a></p></div>
   </div>
-  <div class="atlas">
-    <div class="stage">
-      <canvas id="atlas-view" tabindex="0" aria-label="Map of the planet. Drag to move, use arrow keys and plus or minus."></canvas>
-      <div id="atlas-marks"></div>
-      <div class="views" role="group" aria-label="Projection">
-        <button data-view="globe" aria-pressed="true">Globe</button><button data-view="map" aria-pressed="false">Map</button>
-      </div>
-      <div class="zoom" role="group" aria-label="Zoom"><button data-zoom="1.6" aria-label="Zoom in">+</button><button data-zoom="0.625" aria-label="Zoom out">−</button></div>
-      <output class="read" id="atlas-read" aria-live="off"></output>
-    </div>
-    <div class="side">
-      <fieldset id="layers"><legend>Layer</legend></fieldset>
-      <div id="layer-about" aria-live="polite"></div>
-      <div class="places"><h3>Places</h3><ul id="places"></ul></div>
-    </div>
-  </div>
+  <ul class="strip">
+    <li><a href="observatory.html#layer=plates"><img data-src="export/atlas/plates.webp" alt="" decoding="async" width="2880" height="1440"><b>Tectonic plates</b><span>Twelve plates and what happens where they meet</span></a></li>
+    <li><a href="observatory.html#layer=geology"><img data-src="export/atlas/geology.webp" alt="" decoding="async" width="2880" height="1440"><b>Geology</b><span>What shaped the ground in each cell</span></a></li>
+    <li><a href="observatory.html#layer=rivers"><img data-src="export/atlas/water.webp" alt="" decoding="async" width="2880" height="1440"><b>Rivers and lakes</b><span>Water on its way from cell to cell</span></a></li>
+    <li><a href="observatory.html#layer=density"><img data-src="export/atlas/density.webp" alt="" decoding="async" width="2880" height="1440"><b>Mana Density</b><span>Where Mana rises, spreads and fades</span></a></li>
+  </ul>
 </section>
 
 <section id="dragons" class="wide">
   <div class="head">
     <h2>Three dragons, six years</h2>
-    <p>One world from Phase 05-b, replayed from its event log. Three dragons were set down on sixteen plots a few kilometres apart. They had no lair, no route and no instruction to find either. Every journey below is one they made.</p>
+    <p>One world from Phase 05-b, replayed from its event log. Three dragons were set down on sixteen plots a few kilometres apart. They had no lair, no route and no instruction to find either. Every journey below is one they made. Choose a dragon to follow it, or a plot to see what its six years did to the land.</p>
   </div>
   <div class="replay">
     <div class="stage"><svg id="replay-map" role="img" aria-label="Sixteen plots joined by paths, with the position of each dragon"></svg></div>
     <div class="side">
-      <div><p class="clock"><b id="replay-day"></b><span id="replay-year"></span></p><p class="clock"><span id="replay-grazers"></span></p></div>
-      <ol id="replay-dragons" class="dragons"></ol>
+      <div><p class="clock"><b id="replay-day"></b><span id="replay-year"></span></p><p class="clock"><span id="replay-grazers"></span></p><p class="unit" id="replay-record"></p></div>
+      <div><h3>Follow a dragon</h3><ol id="replay-dragons" class="dragons"></ol></div>
       <div class="story"><h3>What was recorded</h3><ol id="replay-story"></ol></div>
     </div>
     <div class="transport">
       <button id="replay-play" class="button solid">Play</button>
+      <div class="jump"><button id="replay-back" aria-label="Previous event">Previous event</button><button id="replay-forth" aria-label="Next event">Next event</button></div>
       <div class="scrub"><input id="replay-scrub" type="range" min="0" step="1" aria-label="Day"><div id="replay-ticks" aria-hidden="true"></div></div>
       <div class="speeds" role="group" aria-label="Speed" id="replay-speed"></div>
     </div>
     <div class="legend-row" id="replay-legend"></div>
+    <div class="plot-row"><p><b id="replay-plot-name"></b> <span id="replay-plot-home"></span></p><div id="replay-plot"></div></div>
   </div>
-  <p class="aside">Mana Density was recorded every 30 days, and the colours between are blended. Journeys and lairs are exact to the day.</p>
+  <p class="aside">Departures, arrivals, lairs and kills are recorded to the day. Mana, leaves, crystals, grazers and reserves were recorded every 30 days, shown as dots, and everything between two dots is blended. While a dragon travels, only its road is known, not its place on it.</p>
 </section>
 
 <section id="mana">

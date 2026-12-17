@@ -14,12 +14,6 @@
    "what": "Geological provinces"
   },
   {
-   "path": "atlas/grid.gz",
-   "bytes": 157822,
-   "sha256": "0253ea51e0273e0ef3aa2865e17b18186dff95ddea6b9f6c2262a6239b7e3750",
-   "what": "Elevation, Mana, province and plate once per degree, for the atlas readout"
-  },
-  {
    "path": "atlas/plates.webp",
    "bytes": 168776,
    "sha256": "835c352586d29994f4a016746cba7c6d97f9030e9f0ecba4126f9b57d9619f90",
@@ -44,6 +38,54 @@
    "what": "Rivers and lakes"
   },
   {
+   "path": "cells/climate.gz",
+   "bytes": 86922,
+   "sha256": "9227bed0d9a45c20344d5716d59b495be68f3c225f5cb79a3177528516f0f79c",
+   "what": "Yearly temperature and precipitation per cell"
+  },
+  {
+   "path": "cells/geography.gz",
+   "bytes": 229668,
+   "sha256": "8710a44ecc536a2595aedfc04ecbe904946b99abb2a7256aa1484e686caf1f62",
+   "what": "Cell centres, links between cells, heights, water, plates, provinces, landforms, climatic regimes and rivers of the 49,002 cells"
+  },
+  {
+   "path": "cells/mana.gz",
+   "bytes": 66305,
+   "sha256": "943cd1905acd123be2cfd03973e1a0942bd1536cdae4c4608b3a25cbfe72a3fc",
+   "what": "Mana Density and Mana Saturation per cell"
+  },
+  {
+   "path": "cells/precipitation.gz",
+   "bytes": 374985,
+   "sha256": "6dc3c55c27de186cea9c7fd5e8c8b8f2a4af33c4648d51230498bf87cd79af13",
+   "what": "Mean precipitation per cell for every 10 days of one year"
+  },
+  {
+   "path": "cells/snow.gz",
+   "bytes": 20370,
+   "sha256": "56ffb04feb0ef863942ac49bdf7d7f69b59dfc4e5c559300f80c4b7933773168",
+   "what": "Snow and ice per cell on every 10th day of one year"
+  },
+  {
+   "path": "cells/temperature.gz",
+   "bytes": 235740,
+   "sha256": "1736179f68d3012a9db22a40c28b8c6b06583649f0cb01aabad7be78786c470d",
+   "what": "Temperature per cell on every 10th day of one year"
+  },
+  {
+   "path": "cells/water.gz",
+   "bytes": 38978,
+   "sha256": "e900fa68333877fb401d436d1f445f1baa7b94d6d5a329eb7b2ebc389ee7fb82",
+   "what": "Groundwater capacity, soil water, river flow and distance to fresh water per cell"
+  },
+  {
+   "path": "data/cells.json",
+   "bytes": 2682,
+   "sha256": "5e9ee671d4385d153be0e7afb5ed86888636be6372beceed3ae67df7220f26c7",
+   "what": "Index of the cell files, with the orbit and the names of categories"
+  },
+  {
    "path": "data/century.json",
    "bytes": 4665,
    "sha256": "72f7e4ce363c10c0fdbc232e3057096bac580bab7041f311425f35356a1c5c9d",
@@ -63,15 +105,15 @@
   },
   {
    "path": "data/planet.json",
-   "bytes": 1146,
-   "sha256": "04bdcbc8abfd0ede22c00d9f61e16b13c50977a79712adcd3fbb6139960b9694",
-   "what": "Facts and landmarks of the planet"
+   "bytes": 1851,
+   "sha256": "0eae946a666f303159a335332f455e49f651e2f9944aac3ccb4570f70d7664ad",
+   "what": "Facts and landmarks of the planet, and the places where registered worlds were settled"
   },
   {
    "path": "data/replay.json",
-   "bytes": 13762,
-   "sha256": "ee5c5ab4bef3a7d47169935e1de7ea05059aa43e7e5aab09ac4a7149704a744b",
-   "what": "Journeys of three dragons and Mana Density of 16 plots in one registered world"
+   "bytes": 25922,
+   "sha256": "cdf303d40e5d0e6e765dd13f32619f9c75043edca3eacbf228b80e8684b5740f",
+   "what": "Journeys, lairs and hunger of three dragons, with Mana, herbs, crystals and grazers of 16 plots in one registered world"
   },
   {
    "path": "data/summary.json",

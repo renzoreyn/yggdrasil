@@ -1,8 +1,9 @@
 // Fills the page from the approved export in export/data.
 
 import { $, el, fmt } from './dom.js';
-import { Planet } from './planet.js';
-import { atlas } from './atlas.js';
+import { Planet, ribbons, supported } from './planet.js';
+import { LAYERS, natural } from './layers.js';
+import * as cells from './cells.js';
 import { replay } from './replay.js';
 import * as charts from './charts.js';
 
@@ -25,24 +26,38 @@ const MIND = [
 ];
 $('mind-steps').append(...MIND.map(([phase, title, text]) => el('li', {}, el('h3', {}, title), el('small', {}, phase), el('p', {}, text))));
 
-part('hero', () => {
-  const canvas = $('hero-globe'), planet = new Planet(canvas, { lat: 14, lon: 4, spin: 2.2, most: 1, mute: .42 });
-  const place = () => {
-    const small = innerWidth < 640, options = planet.options;
-    options.fit = small ? .92 : 1.12;
-    options.at = small ? [.5, (innerWidth * .47 + 8) / planet.height] : [innerWidth < 1100 ? .8 : .71, .48];
-    planet.resize();
-  };
-  new ResizeObserver(place).observe(canvas);
-  return planet.show('export/atlas/terrain.webp');
+const hero = part('hero', async () => {
+  const canvas = $('hero-globe');
+  const picture = () => { canvas.replaceWith(el('img', { class: 'still', src: 'export/atlas/terrain.webp', alt: 'Map of the planet' })); $('hero-wait').remove(); };
+  if (!supported()) return picture();
+  try {
+    const [world, geo, climate, snow] = await Promise.all([cells.ground(), cells.pack('geography'), cells.pack('climate'), cells.layer({ ...LAYERS.find(l => l.id === 'snow'), colours: null, legend: null }).catch(() => null)]);
+    const planet = new Planet(canvas, { lat: 14, lon: 4, spin: 2, fixed: true, wheel: false, tilts: false, place: p => {
+      const small = innerWidth < 640, o = p.options;
+      o.fit = small ? .92 * Math.min(1, p.width / Math.min(p.width, p.height)) : 1.08;
+      o.at = small ? [.5, (innerWidth * .47 + 8) / p.height] : [innerWidth < 1100 ? .8 : .73, .49];
+    } });
+    planet.start(world);
+    Object.assign(planet.look, { lit: 1, follow: [12, -38], snow: snow ? 1 : 0, ink: [.13, .34, .50] });
+    planet.send('paint', [natural(geo, climate, world.grid.n), 256]);
+    if (snow) for (const slot of ['first', 'second']) planet.send(slot, [snow, 256]);
+    planet.send('rivers', ribbons(world, geo, false));
+    $('hero-wait').remove();
+    globalThis.hero = planet;
+  } catch (e) { console.error(e); picture(); }
+});
+
+// The four maps wait for the planet and for the visitor, so that they never compete with the first picture.
+hero.then(() => {
+  const near = new IntersectionObserver(seen => { for (const { isIntersecting, target } of seen) if (isIntersecting) { target.src = target.dataset.src; near.unobserve(target); } }, { rootMargin: '500px' });
+  for (const img of document.querySelectorAll('img[data-src]')) near.observe(img);
 });
 
 part('planet', async () => {
-  const planet = await load('planet'), f = planet.facts;
+  const { facts: f } = await load('planet');
   const facts = [[`${fmt(f.radius_km, 1)} km`, 'radius'], [fmt(f.cells), 'cells'], [f.plates, 'plates'], [f.rivers, 'rivers'],
     [`${fmt(f.highest_m)} m`, 'highest peak'], [f.year_days, 'days in a year']];
   $('hero-facts').append(...facts.map(([v, k]) => el('div', {}, el('dt', {}, k), el('dd', {}, String(v)))));
-  await atlas(planet);
 });
 
 part('replay', async () => replay(await load('replay')));

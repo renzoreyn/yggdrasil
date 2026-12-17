@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPORT = ROOT / "site" / "export"
-ALLOWED = re.compile(r"README\.md|\.gitignore|\.gitattributes|\.github/workflows/pages\.yml|scripts/check\.py|docs/images/[a-z-]+\.(jpg|webp)"
-                     r"|site/(index\.html|\.nojekyll|css/[a-z]+\.css|js/[a-z]+\.js|export/(manifest\.json|data/[a-z]+\.json|atlas/([a-z]+\.webp|grid\.gz)))")
+ALLOWED = re.compile(r"README\.md|\.gitignore|\.gitattributes|\.github/workflows/pages\.yml|scripts/(check\.py|grid\.mjs)|docs/images/[a-z-]+\.(jpg|webp)"
+                     r"|site/((index|observatory)\.html|\.nojekyll|css/[a-z]+\.css|js/[a-z]+\.js|export/(manifest\.json|data/[a-z]+\.json|atlas/[a-z]+\.webp|cells/[a-z]+\.gz))")
 PRIVATE = {
     "key": r"-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{20,}|\bgithub_pat_\w{20,}|\b(?:AKIA|ASIA)[0-9A-Z]{16}\b|\bsk-[\w-]{20,}",
     "address": r"(?i)(?<![\w.+-])[a-z0-9][\w.%+-]*@(?:[a-z0-9-]+\.)+(?:com|net|org|io|dev|studio)\b",
@@ -35,14 +35,15 @@ def problems():
         if listed.get(name) != found.get(name):
             yield f"site/export/{name}: not what the manifest lists"
 
-    page = (ROOT / "site" / "index.html").read_text("utf8")
-    ids = set(re.findall(r'\bid="([^"]+)"', page))
-    for link in re.findall(r'(?:href|src)="([^"]+)"', page):
-        if link.startswith("#"):
-            if link[1:] not in ids:
-                yield f"index.html: no target for {link}"
-        elif not re.match(r"https://|data:", link) and not (ROOT / "site" / link).is_file():
-            yield f"index.html: {link} does not exist"
+    for name in ("index.html", "observatory.html"):
+        page = (ROOT / "site" / name).read_text("utf8")
+        ids = set(re.findall(r'\bid="([^"]+)"', page))
+        for link in re.findall(r'(?:href|src)="([^"]+)"', page):
+            if link.startswith("#"):
+                if link[1:] not in ids:
+                    yield f"{name}: no target for {link}"
+            elif not re.match(r"https://|data:", link) and not (ROOT / "site" / link.partition("#")[0]).is_file():
+                yield f"{name}: {link} does not exist"
     for link in re.findall(r"\]\(([^)#]+)\)|<img[^>]+src=\"([^\"]+)\"", (ROOT / "README.md").read_text("utf8")):
         link = link[0] or link[1]
         if not link.startswith("https://") and not (ROOT / link).exists():
